@@ -1,0 +1,36 @@
+erDiagram
+    CLIENTE ||--o{ ENCARGO : "realiza"
+    ENCARGO ||--o| TORTA : "es una"
+    ENCARGO ||--o| CUPCAKES : "es un"
+    ENCARGO ||--o| GALLETAS : "es una"
+
+    CLIENTE {
+        varchar12 rut PK "12.345.678-5"
+        varchar80 nombre
+        char9 telefono "9 dígitos, parte con 9"
+    }
+    ENCARGO {
+        char8 codigo PK "TOR-0125"
+        varchar10 tipo "TORTA, CUPCAKES, GALLETAS"
+        varchar10 sabor
+        tinyint dias_anticipacion "1 a 30"
+        varchar14 estado
+        varchar12 rut_cliente FK
+    }
+    TORTA {
+        char8 codigo PK, FK
+        tinyint porciones "8 a 60"
+        tinyint pisos "1 a 4"
+        varchar30 mensaje "3 a 30 caracteres"
+    }
+    CUPCAKES {
+        char8 codigo PK, FK
+        tinyint cantidad "6 a 48"
+        varchar11 cobertura
+    }
+    GALLETAS {
+        char8 codigo PK, FK
+        tinyint cantidad "12 a 120"
+        varchar8 tamano
+        varchar11 tematica
+    }
