@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="440.0" spacing="12.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.dulceaysen.controller.ClienteFormController">
+   <padding><Insets bottom="18.0" left="22.0" right="22.0" top="18.0" /></padding>
+   <Label fx:id="lblTitulo" styleClass="titulo" text="Nuevo cliente" />
+   <GridPane hgap="12.0" vgap="10.0">
+      <columnConstraints>
+         <ColumnConstraints minWidth="110.0" />
+         <ColumnConstraints hgrow="ALWAYS" />
+      </columnConstraints>
+      <Label styleClass="etiqueta" text="RUT" GridPane.rowIndex="0" />
+      <TextField fx:id="txtRut" promptText="12.345.678-5" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+      <Label styleClass="etiqueta" text="Nombre completo" GridPane.rowIndex="1" />
+      <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+      <Label styleClass="etiqueta" text="Teléfono" GridPane.rowIndex="2" />
+      <TextField fx:id="txtTelefono" promptText="9 dígitos, comienza con 9" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+   </GridPane>
+   <Label fx:id="lblError" managed="false" maxWidth="396.0" styleClass="error" visible="false" wrapText="true" />
+   <HBox alignment="CENTER_RIGHT" spacing="10.0">
+      <Button onAction="#onCancelar" styleClass="button-secundario" text="Cancelar" />
+      <Button defaultButton="true" onAction="#onGuardar" text="Guardar" />
+   </HBox>
+</VBox>

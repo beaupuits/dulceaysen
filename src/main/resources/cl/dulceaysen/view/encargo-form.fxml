@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="520.0" spacing="12.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.dulceaysen.controller.EncargoFormController">
+   <padding><Insets bottom="18.0" left="22.0" right="22.0" top="18.0" /></padding>
+   <Label fx:id="lblTitulo" styleClass="titulo" text="Nuevo encargo" />
+
+   <GridPane hgap="12.0" vgap="10.0">
+      <columnConstraints>
+         <ColumnConstraints minWidth="130.0" />
+         <ColumnConstraints hgrow="ALWAYS" />
+      </columnConstraints>
+      <Label styleClass="etiqueta" text="Tipo" GridPane.rowIndex="0" />
+      <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Selecciona el tipo" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+      <Label styleClass="etiqueta" text="Código" GridPane.rowIndex="1" />
+      <HBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+         <TextField fx:id="txtCodigo" promptText="Ej: TOR-0125" HBox.hgrow="ALWAYS" />
+         <Button fx:id="btnSugerir" onAction="#onSugerirCodigo" styleClass="button-secundario" text="Sugerir" />
+      </HBox>
+      <Label styleClass="etiqueta" text="Cliente" GridPane.rowIndex="2" />
+      <ComboBox fx:id="cmbCliente" maxWidth="Infinity" promptText="Selecciona el cliente" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+      <Label styleClass="etiqueta" text="Sabor" GridPane.rowIndex="3" />
+      <ComboBox fx:id="cmbSabor" maxWidth="Infinity" promptText="Selecciona el sabor" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+      <Label styleClass="etiqueta" text="Días de anticipación" GridPane.rowIndex="4" />
+      <TextField fx:id="txtDias" promptText="Entre 1 y 30" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+   </GridPane>
+
+   <VBox fx:id="panelTorta" spacing="8.0" styleClass="panel-tipo">
+      <Label styleClass="etiqueta" text="Datos de la torta" />
+      <GridPane hgap="12.0" vgap="8.0">
+         <columnConstraints>
+            <ColumnConstraints minWidth="130.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
+         </columnConstraints>
+         <Label text="Porciones" GridPane.rowIndex="0" />
+         <TextField fx:id="txtPorciones" promptText="8 a 60" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+         <Label text="Pisos" GridPane.rowIndex="1" />
+         <TextField fx:id="txtPisos" promptText="1 a 4" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+         <Label text="Mensaje en la torta" GridPane.rowIndex="2" />
+         <TextField fx:id="txtMensaje" promptText="3 a 30 caracteres" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+      </GridPane>
+   </VBox>
+
+   <VBox fx:id="panelCupcakes" spacing="8.0" styleClass="panel-tipo">
+      <Label styleClass="etiqueta" text="Datos de los cupcakes" />
+      <GridPane hgap="12.0" vgap="8.0">
+         <columnConstraints>
+            <ColumnConstraints minWidth="130.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
+         </columnConstraints>
+         <Label text="Cantidad de unidades" GridPane.rowIndex="0" />
+         <TextField fx:id="txtCantidadCupcakes" promptText="6 a 48" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+         <Label text="Cobertura" GridPane.rowIndex="1" />
+         <ComboBox fx:id="cmbCobertura" maxWidth="Infinity" promptText="Selecciona la cobertura" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+      </GridPane>
+   </VBox>
+
+   <VBox fx:id="panelGalletas" spacing="8.0" styleClass="panel-tipo">
+      <Label styleClass="etiqueta" text="Datos de las galletas decoradas" />
+      <GridPane hgap="12.0" vgap="8.0">
+         <columnConstraints>
+            <ColumnConstraints minWidth="130.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
+         </columnConstraints>
+         <Label text="Cantidad de galletas" GridPane.rowIndex="0" />
+         <TextField fx:id="txtCantidadGalletas" promptText="12 a 120" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+         <Label text="Tamaño" GridPane.rowIndex="1" />
+         <ComboBox fx:id="cmbTamano" maxWidth="Infinity" promptText="Selecciona el tamaño" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+         <Label text="Temática" GridPane.rowIndex="2" />
+         <ComboBox fx:id="cmbTematica" maxWidth="Infinity" promptText="Selecciona la temática" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+      </GridPane>
+   </VBox>
+
+   <HBox alignment="CENTER_LEFT" spacing="10.0">
+      <Label styleClass="etiqueta" text="Precio estimado:" />
+      <Label fx:id="lblPrecio" styleClass="precio" text="—" />
+   </HBox>
+   <Label fx:id="lblError" managed="false" maxWidth="476.0" styleClass="error" visible="false" wrapText="true" />
+
+   <HBox alignment="CENTER_RIGHT" spacing="10.0">
+      <Button onAction="#onCancelar" styleClass="button-secundario" text="Cancelar" />
+      <Button defaultButton="true" onAction="#onGuardar" text="Guardar" />
+   </HBox>
+</VBox>
