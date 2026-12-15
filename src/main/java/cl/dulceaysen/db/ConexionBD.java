@@ -16,7 +16,7 @@ import java.sql.SQLException;
 public final class ConexionBD {
 
     private static final String URL_POR_DEFECTO =
-            "jdbc:mysql://localhost:3306/dulce_aysen?useSSL=false&allowPublicKeyRetrieval=true"
+            "jdbc:mysql://localhost:3015/dulce_aysen?useSSL=false&allowPublicKeyRetrieval=true"
                     + "&serverTimezone=America/Santiago&characterEncoding=UTF-8";
     private static final String USUARIO_POR_DEFECTO = "root";
     private static final String CLAVE_POR_DEFECTO = "root";
