@@ -1,0 +1,24 @@
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #fff8f3;
+    -fx-base: #fff8f3;
+}
+.titulo { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #7a3b4e; }
+.subtitulo { -fx-text-fill: #9a7b85; }
+.barra-superior { -fx-background-color: #f9dfe6; -fx-padding: 14 20 14 20; }
+.barra-inferior { -fx-background-color: #f3e3d6; -fx-padding: 8 20 8 20; }
+.resumen { -fx-text-fill: #5b4a50; -fx-font-weight: bold; }
+.button { -fx-background-color: #e7a9ba; -fx-text-fill: #4a2230; -fx-background-radius: 6; -fx-cursor: hand; -fx-padding: 6 14 6 14; }
+.button:hover { -fx-background-color: #dd8fa5; }
+.button:disabled { -fx-opacity: 0.45; }
+.button-secundario { -fx-background-color: #eadfd8; -fx-text-fill: #5b4a50; }
+.button-secundario:hover { -fx-background-color: #ddd0c7; }
+.table-view { -fx-background-radius: 6; }
+.table-view .column-header-background { -fx-background-color: #f3d3dc; }
+.table-view .column-header .label { -fx-text-fill: #5a2a3a; -fx-font-weight: bold; }
+.table-row-cell:selected { -fx-background-color: #f0b6c5; }
+.error { -fx-text-fill: #b3261e; -fx-font-weight: bold; -fx-wrap-text: true; }
+.etiqueta { -fx-text-fill: #5b4a50; -fx-font-weight: bold; }
+.precio { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #7a3b4e; }
+.panel-tipo { -fx-background-color: #fdeef2; -fx-background-radius: 8; -fx-padding: 12; }
